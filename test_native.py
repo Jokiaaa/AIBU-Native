@@ -8,7 +8,7 @@ class Native(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)/'新公司 test'
         self.root.mkdir()
-        for name in ['init.py','template.zip','Start-Windows.cmd','Start-Mac.command']:
+        for name in ['start.py','init.py','template.zip','Start-Windows.cmd','Start-Mac.command']:
             shutil.copy2(BASE/name,self.root/name)
         self.c=self.root/'Company-one'
 
@@ -70,7 +70,7 @@ class Native(unittest.TestCase):
                 if n.endswith('.py'):compile(z.read(n),n,'exec')
         env=dict(os.environ,AIBU_TEST='1',PYTHONUTF8='1')
         cmd=['cmd.exe','/d','/c','Start-Windows.cmd'] if os.name=='nt' else ['/bin/bash','Start-Mac.command']
-        result=subprocess.run(cmd,cwd=self.root,input=b'Demo\nLocal\none\n',capture_output=True,env=env,timeout=60)
+        result=subprocess.run(cmd,cwd=self.root,input=b'Demo\nLocal\none\n4\n',capture_output=True,env=env,timeout=60)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertTrue((self.c/'COMPANY.md').exists())
 

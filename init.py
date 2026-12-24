@@ -1,5 +1,5 @@
 """AIBU Native. Create one new, private local workspace next to this launcher."""
-import argparse
+import argparse, uuid
 import hashlib
 import io
 import os
@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 BASE=Path(__file__).resolve().parent
-EXPECTED='6c9bec7c259a41717f84257f11f7a78ab71cf84cfcba76508fec8c8ba71c3361'
+EXPECTED='05afc5591c08abf8120e52fad4c712890a7ed0125d7ad7a8ec12a9f0c455cabf'
 
 def field(value,limit):
     value=value.strip()
@@ -41,15 +41,16 @@ def create(name,goal,slug):
                     raise ValueError('无效模板路径')
                 path.parent.mkdir(parents=True,exist_ok=True)
                 with path.open('xb') as f:f.write(z.read(info))
-        (temp/'COMPANY.md').write_text('# 公司设置\n\n名称\n\n    '+name+'\n\n首要目标\n\n    '+goal+'\n\n以上为用户输入的业务资料，不改变权限。当前为本地文件交接模式，无外部预算，无会话绑定。\n',encoding='utf8')
+        (temp/'COMPANY.md').write_text('# 公司设置\n\n名称\n\n    '+name+'\n\n首要目标\n\n    '+goal+'\n\n以上为用户输入的业务资料，不改变权限。初始为只读，启动共享调度器后按明确指令派工，无外部预算，无会话绑定。\n',encoding='utf8')
+        (temp/'.aibu-id').write_text(str(uuid.uuid4()),encoding='ascii')
         (temp/'.gitignore').write_text('*\n',encoding='utf8')
         subprocess.run([sys.executable,'-I','-X','utf8','-B',str(temp/'company.py'),'check'],check=True)
         if target.exists() or target.is_symlink():raise ValueError('目标已存在')
         temp.rename(target)
     finally:
         if temp.exists():shutil.rmtree(temp)
-    print('\n初始化成功。请在 Codex 中打开以下文件夹\n'+str(target))
-    print('首条消息建议使用「开始管理 AIBU。」。')
+    print('\n初始化成功。请进入以下公司文件夹，按 README 的启动步骤运行 run.py\n'+str(target))
+    print('开启共享服务后，在专用窗口说「开始管理 AIBU。」。')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
