@@ -32,6 +32,18 @@ class Native(unittest.TestCase):
         self.call(self.c/'company.py','check')
         self.assertIn('交叉核验',self.call(self.c/'company.py','search','交叉核验'))
 
+    def test_onboarding(self):
+        first='开始管理 AIBU。'
+        self.assertIn(first,self.init())
+        m=self.c/'02_Departments/management'
+        for f in (BASE/'README.md',BASE/'AGENTS.md',self.c/'AGENTS.md',m/'负责人引导.md'):
+            self.assertIn(first,f.read_text(encoding='utf8'))
+        guide=(m/'负责人引导.md').read_text(encoding='utf8')
+        for phrase in ('今日简报','检查交付','我要验收','只读','独立审核','initialization_prompts.md'):
+            self.assertIn(phrase,guide)
+        self.assertTrue((m/'initialization_prompts.md').is_file())
+        self.assertFalse((self.c/'05_Operations/tasks/001').exists())
+
     def test_controls(self):
         self.init('../test',False)
         self.init('C:\\company',False)

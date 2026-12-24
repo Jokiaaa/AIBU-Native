@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 BASE=Path(__file__).resolve().parent
-EXPECTED='243ab970076977a9086c1ab1f3d8b535d0086adfd873a6c4e91342eae1ac7f8f'
+EXPECTED='6c9bec7c259a41717f84257f11f7a78ab71cf84cfcba76508fec8c8ba71c3361'
 
 def field(value,limit):
     value=value.strip()
@@ -49,7 +49,7 @@ def create(name,goal,slug):
     finally:
         if temp.exists():shutil.rmtree(temp)
     print('\n初始化成功。请在 Codex 中打开以下文件夹\n'+str(target))
-    print('首条消息建议使用「以管理调度中心身份只读核对 000，列出我的下一步」。')
+    print('首条消息建议使用「开始管理 AIBU。」。')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
