@@ -27,7 +27,7 @@ def main():
     script=folder/'run.py'
     if mode=='4':return call(sys.executable,script,'--check')
     if mode not in ['1','2','3']:return 1
-    v=Path.home()/'.aibu-native-2'/'venv-beta1'
+    v=Path.home()/'.aibu-native-2.1'/'venv-beta1'
     exe=v/('Scripts/python.exe' if os.name=='nt' else 'bin/python3')
     if not exe.exists() or subprocess.call([str(exe),'-I','-c','import websockets; assert websockets.__version__=="15.0.1"']):
         if input('需要在专属虚拟环境从 PyPI 安装 websockets 15.0.1，输入 y 继续 > ').lower()!='y':return 1

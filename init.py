@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 BASE=Path(__file__).resolve().parent
-EXPECTED='05afc5591c08abf8120e52fad4c712890a7ed0125d7ad7a8ec12a9f0c455cabf'
+EXPECTED='eff5108ebe3e2580631d96d79c3a1e910d97b3a8e0cb4fe6a69532ac7f12938e'
 
 def field(value,limit):
     value=value.strip()
