@@ -1,5 +1,5 @@
 """Run from a clean download. Tests create isolated workspaces only."""
-import os, re, shutil, subprocess, sys, tempfile, unittest, zipfile, hashlib
+import json, os, re, shutil, subprocess, sys, tempfile, unittest, zipfile, hashlib
 from pathlib import Path, PureWindowsPath
 BASE=Path(__file__).resolve().parent
 class Native(unittest.TestCase):
@@ -59,6 +59,67 @@ class Native(unittest.TestCase):
         self.call(tech/'code/check_management_checkpoint.py','check','收尾')
         self.assertEqual(len(list((self.c/'05_Operations/tasks').iterdir())),1)
         self.assertEqual((self.c/'02_Departments/management/conversation_registry.md').read_text(encoding='utf8').count('未绑定'),8)
+
+    def projects(self):
+        self.init()
+        roles=['management','engineering','audit','research','coordination','decision','data']
+        records=[]
+        for role in roles:
+            path=str((self.c if role=='management' else self.c/'02_Departments'/role).resolve())
+            records.append(dict(path=path,rootPaths=[path],projectId=role,hostId='demo',projectKind='local'))
+        self.registry=self.c/'.local-projects.json'
+        return records
+
+    def run_map(self,rows,action='preview',ok=True):
+        p=subprocess.run([sys.executable,'-I','-B','-X','utf8',str(self.c/'projects.py'),action],
+                         input=json.dumps(dict(projects=rows)),capture_output=True,encoding='utf8')
+        self.assertEqual(p.returncode==0,ok,p.stdout+p.stderr)
+        return p.stdout
+
+    def test_bind(self):
+        rows=self.projects()
+        other=str(self.root/'other'/'02_Departments'/'research')
+        rows.append(dict(rows[3],path=other,rootPaths=[other],projectId='outside'))
+        self.run_map(rows)
+        self.assertFalse(self.registry.exists())
+        self.run_map(rows,'bind')
+        snapshot=self.registry.read_bytes()
+        self.assertEqual(len(json.loads(snapshot)),7)
+        self.assertNotIn(b'outside',snapshot)
+        self.run_map(rows,'bind')
+        self.assertEqual(self.registry.read_bytes(),snapshot)
+
+    def test_ambiguous(self):
+        rows=self.projects()
+        for last in [dict(rows[-1],hostId='other'),dict(rows[-1],projectId='audit'),
+                     dict(rows[-1],projectKind='remote'),dict(rows[-1],rootPaths=[]),
+                     dict(rows[-1],projectId='')]:
+            self.run_map(rows[:-1]+[last],'bind',False)
+        self.run_map(rows+[rows[0]],'bind',False)
+        self.run_map(rows[1:],'bind',False)
+        self.assertFalse(self.registry.exists())
+
+    def test_restore(self):
+        rows=self.projects()
+        self.run_map(rows,'bind')
+        old=self.registry.read_bytes()
+        self.run_map(rows[:-1],'bind',False)
+        rows[-1]['projectId']='changed'
+        self.run_map(rows,'preview',False)
+        self.run_map(rows[:-1],'rebind',False)
+        self.assertEqual(old,self.registry.read_bytes())
+        self.run_map(rows,'rebind')
+        self.assertEqual(json.loads(self.registry.read_bytes())['data']['projectId'],'changed')
+
+    def test_native_rules(self):
+        self.init()
+        for file in ['dispatcher.py','workflow.py','transport.py','run.py','.local-projects.json']:
+            self.assertFalse((self.c/file).exists())
+        m=self.c/'02_Departments/management'
+        guide=(m/'桌面项目与会话.md').read_text(encoding='utf8')
+        for key in ['list_projects','read_thread','list_threads','wait_threads','create_thread','send_message_to_thread','接管','交还','未要求决策','待复核']:
+            self.assertIn(key,guide)
+        self.assertIn('任务按目标编号，对话按工作需要选择',(m/'rules.md').read_text(encoding='utf8'))
 
     def test_platform(self):
         with zipfile.ZipFile(self.root/'template.zip') as z:

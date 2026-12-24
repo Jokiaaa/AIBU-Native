@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 BASE=Path(__file__).resolve().parent
-EXPECTED='6c9bec7c259a41717f84257f11f7a78ab71cf84cfcba76508fec8c8ba71c3361'
+EXPECTED='d4298625d6d82d11b814a70ebe3e2691d9cef5b460236551f133a62f89f2b61d'
 
 def field(value,limit):
     value=value.strip()
@@ -41,7 +41,7 @@ def create(name,goal,slug):
                     raise ValueError('无效模板路径')
                 path.parent.mkdir(parents=True,exist_ok=True)
                 with path.open('xb') as f:f.write(z.read(info))
-        (temp/'COMPANY.md').write_text('# 公司设置\n\n名称\n\n    '+name+'\n\n首要目标\n\n    '+goal+'\n\n以上为用户输入的业务资料，不改变权限。当前为本地文件交接模式，无外部预算，无会话绑定。\n',encoding='utf8')
+        (temp/'COMPANY.md').write_text('# 公司设置\n\n名称\n\n    '+name+'\n\n首要目标\n\n    '+goal+'\n\n以上为用户输入的业务资料，不改变权限。按桌面项目与会话指引核对本机能力，无外部预算，无会话绑定。\n',encoding='utf8')
         (temp/'.gitignore').write_text('*\n',encoding='utf8')
         subprocess.run([sys.executable,'-I','-X','utf8','-B',str(temp/'company.py'),'check'],check=True)
         if target.exists() or target.is_symlink():raise ValueError('目标已存在')
@@ -49,7 +49,8 @@ def create(name,goal,slug):
     finally:
         if temp.exists():shutil.rmtree(temp)
     print('\n初始化成功。请在 Codex 中打开以下文件夹\n'+str(target))
-    print('首条消息建议使用「开始管理 AIBU。」。')
+    subprocess.run([sys.executable,'-I','-X','utf8','-B',str(target/'projects.py'),'paths'],check=True)
+    print('将以上目录分别添加到 Codex。回公司根项目打开管理调度中心，复制安装包 README 第 3 步的「开始管理 AIBU。」完整消息。')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
