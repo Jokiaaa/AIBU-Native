@@ -1,3 +1,5 @@
+**简体中文** · [English](README.en.md)
+
 # AIBU OS 3.0 Beta
 
 **AI Business Operating System · AI 公司操作系统**
