@@ -6,7 +6,11 @@
 >
 > 创建你的 AI 公司，管理它的智能。
 
-AIBU OS 在 **Codex 桌面端**实现了**多对话、多智能体的统一管理**。你可以在一个主对话中交办研究任务、查看进度、验收成果。AIBU 管理调度中心按公司制度分派任务，让不同智能体在各自的部门对话中负责数据核验、研究分析和独立审核。
+AIBU OS 是面向 **Codex 桌面端**的独立第三方多智能体管理框架。你可以在主对话中交办研究任务、查看进度、验收成果。客户端支持且你明确授权时，管理调度中心才可跨对话派工。工具不可用时，由你手动转交任务。
+
+**独立性声明**　AIBU OS 与 OpenAI 无隶属关系，未获其赞助或背书。项目许可仅涵盖有权授权的项目内容。你需自行取得 Codex 使用权限并遵守适用条款。详见[平台使用与商业授权边界](PLATFORM.md)。
+
+AIBU OS is an independent third-party project. It is not affiliated with, sponsored by, or endorsed by OpenAI. Users must obtain their own authorized access to Codex and comply with applicable terms. No OpenAI services or subscriptions are included.
 
 **AIBU OS 还在 Beta 阶段，离成熟还有一段路。我想邀请更多人一起把它做好。**
 
