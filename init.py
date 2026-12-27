@@ -1,4 +1,4 @@
-"""AIBU Native. Create one new, private local workspace next to this launcher."""
+"""AIBU OS. Create one new, private local workspace next to this launcher."""
 import argparse
 import hashlib
 import io

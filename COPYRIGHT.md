@@ -1,6 +1,6 @@
-# AIBU Native 版权说明
+# AIBU OS 版权说明
 
-© 2026 AIBU Native 各相应著作权人。项目由 [Jokiaaa](https://github.com/Jokiaaa) 维护。
+© 2026 AIBU OS 各相应著作权人。项目由 [Jokiaaa](https://github.com/Jokiaaa) 维护。
 
 原创代码、制度文本、工作指引、模板和流程图中的受保护表达归相应权利人所有。项目不对抽象管理理念、通用研究方法或公共事实主张著作权。使用本项目不会使维护者取得用户自行创作的研究成果或自有数据的权利。
 
