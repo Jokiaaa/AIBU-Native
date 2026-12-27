@@ -1,65 +1,65 @@
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 # AIBU OS 3.0 Beta
 
-**AI Business Operating System · AI 公司操作系统**
+**AI Business Operating System**
 
 > Build your AI company. Govern its intelligence.
->
-> 创建你的 AI 公司，管理它的智能。
 
-AIBU OS 是面向 **Codex 桌面端**的独立第三方多智能体管理框架。你可以在主对话中交办研究任务、查看进度、验收成果。客户端支持且你明确授权时，管理调度中心才可跨对话派工。工具不可用时，由你手动转交任务。
+AIBU OS is an independent framework for managing multiple AI agents in the Codex desktop app. From one main chat, you can assign research tasks, check progress, and review results. The Management Center can delegate work across chats when the client supports it and you explicitly authorize it. Otherwise, you can relay messages manually.
 
-**独立性声明**　AIBU OS 与 OpenAI 无隶属关系，未获其赞助或背书。项目许可仅涵盖有权授权的项目内容。你需自行取得 Codex 使用权限并遵守适用条款。详见[平台使用与商业授权边界](PLATFORM.md)。
+**Independent project.** AIBU OS is not affiliated with, sponsored by, or endorsed by OpenAI. You need your own authorized access to Codex and must follow the applicable terms. The project license includes no OpenAI services or subscriptions. See [platform and licensing boundaries](PLATFORM.md).
 
-AIBU OS is an independent third-party project. It is not affiliated with, sponsored by, or endorsed by OpenAI. Users must obtain their own authorized access to Codex and comply with applicable terms. No OpenAI services or subscriptions are included.
+**This project is still in beta. Help improve it.** Did a handoff lose important context? Did an error slip through review? Did you get stuck during setup? Share a redacted example in GitHub Issues. For code, tests, or documentation changes, see the [contribution guide](CONTRIBUTING.md).
 
-**AIBU OS 还在 Beta 阶段，离成熟还有一段路。我想邀请更多人一起把它做好。**
+**License.** Personal, noncommercial study, research, and testing are free. For organizational deployment, commercial use, or redistribution, review the [license](LICENSE) and obtain the required permission. Contact [Jokiaaa](https://github.com/Jokiaaa) for commercial licensing.
 
-如果你在试用时发现智能体交接任务时遗漏了信息、审核流程没能识别某个错误，或只是被安装说明中的某一步难住了，欢迎在 GitHub Issues 里告诉我。哪怕只分享一个反例，也能帮助我们发现制度和流程中的盲点。想改进代码、补充测试或完善文档，可以从[贡献指南](CONTRIBUTING.md)开始。
+[Copyright](COPYRIGHT.md) · [Brand guidelines](TRADEMARK.md) · [Third-party notices](NOTICE)
 
-> **使用许可**　个人非商业学习、研究和测试可免费使用。企业部署、商业使用及对外分发请先查看[许可条款](LICENSE)并取得所需授权。商业授权请联系 [Jokiaaa](https://github.com/Jokiaaa)。
->
-> [版权说明](COPYRIGHT.md) · [品牌使用](TRADEMARK.md) · [第三方权利](NOTICE) · [贡献指南](CONTRIBUTING.md)
+## Why I built an AI financial research firm
 
-## 我为什么创建 AIBU 金融研究公司
+Financial research is the first application of AIBU OS. AI agents can propose hypotheses, check data with Python, train models with LightGBM, and decide what to investigate next.
 
-金融研究是 AIBU OS 的首个应用场景。
+When real money is at stake, a small mistake can change the outcome. Imagine a company publishes its annual report in April. A backtest that uses that report to pick stocks in January has already looked into the future, even if every calculation is correct.
 
-用 AI 配合专业工具做金融研究，是可行的。AI 可以提出假设、选择分析方法，调用 Python 检查数据、用 LightGBM 训练模型，再根据结果决定下一步查什么。
+An agent working independently can carry one unchecked assumption all the way to a final recommendation. That risk led me to build AIBU OS around a principle I call **bounded autonomy**.
 
-金融研究直接关系到真金白银，对数据的精确性和方法的严谨性都有很高的要求。举个例子，一家公司在 4 月才公布上一年的年报。如果 AI 在回测中用这份年报模拟 1 月的选股决策，即使每一步计算都正确，回测也用到了当时根本不可能知道的信息。
+> Give AI room to explore within clear rules for what it may do and what it must verify.
 
-AI 越能自主推进研究，一个未经核实的假设就越可能一路影响最终结论。这是我创建 AIBU 金融研究公司的初衷。
+The Management Center defines the research question and scope of work. The data team verifies sources and when information became available. Researchers record their assumptions, methods, and each experiment. Independent reviewers repeat key calculations and look for counterexamples. When evidence is missing, the Management Center requests it and arranges another review.
 
-> **把 AI 的自主权装进制度的笼子里，实现有限制的自主。**
+Agents can choose tools, explore methods, and question assumptions within their authority. They must flag gaps, stay within their permissions, and keep unverified conclusions out of decisions.
 
-在 AIBU，管理调度中心把整个研究项目纳入一套科学、完整的管理流程。立项时明确研究问题和授权范围，数据部核实来源和信息实际可得的时间，研究部记录假设、方法和每次尝试，独立审核部复算关键结果、寻找反例。发现证据缺口时，管理调度中心安排补证和复审。
+## How it works
 
-在授权范围内，AI 可以自主选择工具、探索方法、主动质疑。遇到超出授权的操作，或关键证据不足以支持结论时，AI 需要说明限制，不能越权执行或把未经验证的结论用于决策。这样做的目的，是让每一步都有据可查，让错误尽早被发现和纠正，降低错误结论影响资金决策的风险。
+Each Codex project maps to a local folder. The Management Center keeps work tied to its original case and chooses whether to reuse a chat or open a new one. Python handles setup, project registration checks, and local utilities. AIBU OS requires no separate scheduling service, model API key configuration, or third-party Python packages.
 
-## AIBU OS 如何运行
+## 1. Create your company
 
-每个 Codex 项目对应一个本地文件夹，任务沿用原案，管理中心按公司制度选择已有对话或新开部门对话。Python 只负责初始化、登记核对及原有本地工具。无需另起调度服务、配置模型密钥或安装第三方 Python 库。
+Download the ZIP for this branch and extract it into a new writable folder. Use a short path on Windows. Keep `template.zip` intact. You need [Python 3.10+](https://www.python.org/downloads/) and the Codex desktop app. Never initialize inside an existing company or overwrite one.
 
-## 1　创建自己的公司
+The setup prompts and company templates are in Chinese. To skip the interactive prompts, run this example from the extracted folder. On Windows, replace `python3` with `py -3`.
 
-下载本分支 ZIP，完整解压到全新可写目录。Windows 建议使用短路径。保留 template.zip，准备 [Python 3.10+](https://www.python.org/downloads/) 和 Codex 桌面端。已有公司不要覆盖，也不要在旧公司目录启动。Windows 双击 Start-Windows.cmd，macOS 在解压目录运行 bash Start-Mac.command。也可以用 Codex 打开安装目录，发送这句话。
-
-~~~text
-帮我初始化公司。名称是星河工作室，首要目标是整理本地资料并制作行业简报，英文代号是 star。完成后列出应添加的七个项目路径。
+~~~sh
+python3 -I -X utf8 -B init.py --name "Star Studio" --goal "Organize local files and prepare an industry brief" --slug star
 ~~~
 
-按需改名。生成目录是 Company-star。向导只创建文件，首次运行无需填写账号或密钥。以后直接打开这家公司，不重复初始化。
-
-## 2　按图添加项目
-
-在 Codex 侧边栏创建一个自定义分区，例如“星河工作室”。逐个把下列文件夹添加为本地项目，并放到该分区。只信任你自己核对过的文件夹。主项目请选择 **Company-star 根目录**，这样管理中心可以看见制度、台账和各部门。主对话是根项目里的一条聊天。
+Alternatively, double-click `Start-Windows.cmd` on Windows or run `bash Start-Mac.command` on macOS. The prompts ask for a company name, main goal, and folder identifier, in that order. You can also open the installation folder in Codex and send this message.
 
 ~~~text
-星河工作室
-├─ Company-star  主项目
-│  └─ 管理调度中心  ← 你平时只需回到这里
+Initialize a company named Star Studio. Its main goal is to organize local files and prepare an industry brief. Use star as the folder identifier. List the seven project paths when done.
+~~~
+
+Customize the example as needed. The identifier `star` creates `Company-star`. Setup only creates files and needs no credentials. Open that company directly on future visits.
+
+## 2. Add the seven projects
+
+Create a sidebar section in Codex named Star Studio. Add each folder below as a local project. Trust only folders you have checked. Choose the **Company-star root** as the main project so the Management Center can access policies, records, and departments.
+
+~~~text
+Star Studio
+├─ Company-star  (main project)
+│  └─ Management Center  (your main chat)
 ├─ engineering   Company-star/02_Departments/engineering
 ├─ audit         Company-star/02_Departments/audit
 ├─ research      Company-star/02_Departments/research
@@ -68,66 +68,59 @@ AI 越能自主推进研究，一个未经核实的假设就越可能一路影�
 └─ decision      Company-star/02_Departments/decision
 ~~~
 
-维护岗按原制度使用主项目内的独立对话。分区仅用于展示，无法设分区时仍可按目录核对。无需为每个部门预开聊天。若客户端合并子目录或不支持独立项目，管理中心应指出缺口，不能按同名项目猜测。
+Maintenance uses a separate chat in the main project. Sidebar sections are optional. You can verify projects by path without them. Department chats can wait until needed. If your client merges nested folders or cannot keep projects separate, the Management Center should report the gap and avoid guessing by name.
 
-## 3　手动初始化管理岗，再绑定项目
+## 3. Start the Management Center and register projects
 
-**首次只需你手动启动管理调度中心。** 双击启动程序只是生成公司文件。管理岗需要你在 Codex 里发出第一条消息，其他部门等有任务时再由管理岗按需初始化。
+### Start the main chat manually
 
-### 第一步　手动启动管理岗
+Select `Company-star` in Codex. Avoid the installation folder and the `02_Departments/management` subfolder. Create a chat called **Management Center** or reuse the company's existing management chat. Only one should be active.
 
-1. 在 Codex 左侧点击刚生成的公司根项目，例如 `Company-star`。不要选安装包目录或 `02_Departments/management` 子目录。
-2. 在这个项目下新建聊天，命名为 **管理调度中心**。如果已有该公司的管理对话，直接回到原对话，避免同时启用两个调度中心。
-3. 把下面整段复制到聊天输入框，发送后等它回复。
+Send the entire message below and wait for a reply. Keep the Chinese opening phrase and filenames as written.
 
 ~~~text
-开始管理 AIBU。请以本公司的管理调度中心身份初始化，本轮只读核验。
-先读根目录 AGENTS.md、COMPANY.md、DECISIONS.md 和 01_Governance 下的五份治理文件。
-再读 02_Departments/management 下的 AGENTS.md、role.md、rules.md、负责人引导.md 和 桌面项目与会话.md。
-核对启动单 000 和唯一台账 05_Operations/README.md，运行只读检查。已有任务先核对在途事项，避免重复派工。
-请告诉我你的岗位、公司名称和首要目标、实际读过的文件、可用的桌面工具、权限与隔离条件、待核事项和下一步。
-本轮不写入、不新建部门对话、不发送任务、不代签。
+开始管理 AIBU。Act as this company's Management Center. Perform read-only startup checks.
+Read AGENTS.md, COMPANY.md, DECISIONS.md and the five governance files under 01_Governance.
+Then read AGENTS.md, role.md, rules.md, 负责人引导.md and 桌面项目与会话.md under 02_Departments/management.
+Check startup record 000 and the single ledger at 05_Operations/README.md. Run read-only checks and reconcile pending work before reassigning anything.
+Report your role, company name, main goal, files actually read, available desktop tools, permissions, isolation limits, open issues and next step.
+Do not write files, create chats, send tasks or sign for anyone this turn.
 ~~~
 
-**如何确认管理岗已启动？** 回复应说明自己是管理调度中心，准确说出你填写的公司名称和首要目标，并报告 000 的核对结果。若公司不对或读不到根目录文件，先检查选中的项目，暂时不要绑定。
+Verify the role, company, goal, and check of record 000. If anything is wrong or unreadable, check the project folder before proceeding.
 
-### 第二步　在同一个管理对话登记项目
-
-确认公司信息正确后，再发送下面这段。
+### Register projects in the same chat
 
 ~~~text
-请按《桌面项目与会话》核对当前设备上的公司根项目和六个部门项目。我授权你仅在本公司本地登记核验通过的项目。按目录和项目 ID 匹配，不凭名称猜测。请列出已登记项目、缺失或冲突项，以及下一步。本轮不创建部门对话、不发送任务、不改其他项目。
+Follow 桌面项目与会话.md to verify the company root and six department projects on this device. I authorize only local registration of verified projects for this company. Match by path and project ID, never by name alone. List registered, missing and conflicting projects and the next step. Do not create department chats, send tasks or modify other projects this turn.
 ~~~
 
-核对结果应列出主项目和六个部门的匹配情况。缺项目时按提示补齐，再回原对话重新核对。**项目已登记、部门尚无聊天是正常状态。** 以后打开这家公司，直接回到管理调度中心交办即可。
+Check the results for all seven projects. Add missing ones and repeat the check in the same chat. A registered department may have no chats yet.
 
-### 其他部门由管理岗按需初始化
+When assigning work, specify which departments may receive messages and whether new chats are allowed. The Management Center should reuse suitable chats. For new chats, it sends the role prompt from `02_Departments/management/initialization_prompts.md` and verifies the reply before assigning work. Check the target project before confirming any client prompt. If a tool is unavailable, request a complete message to forward manually.
 
-交办时明确允许管理岗向指定部门发送任务，并在需要时新建对话。客户端支持且授权充分时，管理岗先核对已有对话，符合条件就续用。需要新开时，管理岗在对应项目创建对话，发送 `02_Departments/management/initialization_prompts.md` 中该岗位的初始化提示词，核对岗位回执后再派工。你无需逐个复制部门提示词。
+## 4. Assign work from the main chat
 
-如果客户端要求确认，请核对目标项目后再授权。工具不可用时，让管理岗说明卡在哪一步，并给出可手动转发的完整消息。
-
-## 4　只在主对话交办
-
-下面是一项可以当场检查的演练。把它发给管理调度中心。若客户端要求单独确认，请核对目标项目后再授权。
+Try a small exercise with fictional data.
 
 ~~~text
-请按公司制度办理一份内部简报，只允许数据部、研究部和独立审核部参与，不要调用其他部门。两笔虚构收入为 12 元和 18 元。请核对口径，写出算式和一行结论，审核后交我验收。授权本案在公司内建档、归档并向上述部门的合格对话发送任务和退补消息。请在缺少合适对话时在对应项目新建独立对话并完成岗位核验。仅用本地文字，不联网、不代签。
+Prepare an internal brief using only Data, Research and Independent Audit. The two fictional revenue entries are CNY 12 and CNY 18. Verify units, show the calculation and give a one-line conclusion for my acceptance after review.
+I authorize internal case creation and archiving, task and correction messages to verified chats in these departments, and creation and verification of separate chats in the corresponding projects if needed. Use local text only. Do not go online or sign for anyone else.
 ~~~
 
-应能在对应项目看到实际使用的对话。核对台账 05_Operations/README.md、原案回执和审核意见。示例合计为 30 元。没有看到真实回执时，请让管理中心列出在途事项。部门限制与必需的审核冲突时，任务保留待复核。
+Expect **CNY 30**. Check the actual chats, `05_Operations/README.md`, case receipts, and review findings. Ask for pending items if receipts are missing. If a required review conflicts with the department limits, keep the case pending.
 
-| 目的 | 在管理调度中心说 |
+| Goal | Message to the Management Center |
 |---|---|
-| 沿用历史 | 继续上一份简报，核对原案。授权在原研究对话发送补充要求，补列数据来源，不要新开对话。 |
-| 接管 | 这份简报由我接管，暂停后续派工，先说明有哪些在途消息。 |
-| 交还 | 我已在研究部补充口径，现交还管理中心。先核对最后一轮，再按原授权续办。 |
-| 验收 | 我要验收。列出成品、独立审核原文、未决事项和实际文件位置。 |
+| Continue | Check the original brief. I authorize a follow-up in the existing Research chat to add data sources. Do not open a new chat. |
+| Take over | I am taking over the brief. Pause further delegation and list messages in transit. |
+| Hand back | I clarified the definitions with Research. Resume under the original authorization after checking the latest exchange. |
+| Review delivery | Show the deliverable, original independent review, open issues, and actual file locations. |
 
-可以直接去部门对话交流。需要立刻停下时在对应对话停止并告知主对话。此版无后台监听，管理中心在运行、查收或再次唤醒时对账。新建和发送需要用户明确许可，能否操作取决于当前客户端。不要把模型口头回复当作送达凭证。
+You can speak directly to department chats. For an immediate stop, interrupt the relevant chat and notify the main chat. There is no background listener. The Management Center reconciles work when active or reawakened. Creating chats and sending messages depend on client support and explicit permission. Verify delivery with receipts.
 
-## 隐私、恢复与自检
+## Privacy, recovery, and self-tests
 
-- 本地登记文件 .local-projects.json、常驻登记表、案卷和聊天记录可能含私密信息。只分发原安装包。项目分组不提供系统级访问隔离。模型处理的内容可能由所选服务接收。
-- 换机前单独安全备份生成的公司目录。恢复后重新添加项目，核对路径和设备，明确授权后再换绑。旧对话能否读取取决于客户端历史，文件备份不能恢复客户端聊天。旧任务先核查最后回执。
-- 在解压目录运行 python3 -I -X utf8 -B test_native.py。Windows 将 python3 换成 py -3。测试使用临时公司，不向桌面端发送消息。Windows 入口已提供，尚未在 Windows 桌面端实机验证。原生跨项目新建、发送和历史续办需在用户自己的测试公司验收。
+- Keep `.local-projects.json`, registries, case files, and chats private. If authorized to distribute the package, share only the original installer. Sidebar groups provide no operating-system isolation. The selected model service may receive content it processes.
+- Before changing devices, securely back up the generated company folder. Add projects again, verify paths and device, and explicitly authorize rebinding. File backups cannot restore client chats. Check the last receipt before resuming old work.
+- Run `python3 -I -X utf8 -B test_native.py` in the extracted folder. On Windows, replace `python3` with `py -3`. Tests use temporary companies and send no desktop messages. The Windows launcher has not been verified on a physical Windows desktop. Test cross-project chat creation, delivery, and continuation in your own test company.
