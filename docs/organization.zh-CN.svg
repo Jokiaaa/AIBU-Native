@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img" aria-labelledby="title">
+  <title id="title">人类 CEO 授权管理调度中心，协调六个部门：数据获取与管理部、研究部、工程技术部、公司统筹规划部、决策部、独立审核部</title>
+  <rect width="840" height="498" rx="24" fill="#0d1626"/>
+  <path d="M420 82V398 M386 222H454 M386 310H454 M386 398H454" fill="none" stroke="#7391b8" stroke-width="3"/>
+  <g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" font-weight="600" font-size="29">
+    <rect x="290" y="23" width="260" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="420" y="64" fill="#f3f7ff">人类 CEO</text>
+    <rect x="210" y="109" width="420" height="62" rx="13" fill="#183462" stroke="#75acff" stroke-width="2"/>
+    <text x="420" y="150" fill="#e0edff">AI 管理调度中心</text>
+    <rect x="34" y="191" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="232" fill="#f3f7ff">数据获取与管理部</text>
+    <rect x="454" y="191" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="630" y="232" fill="#f3f7ff">研究部</text>
+    <rect x="34" y="279" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="320" fill="#f3f7ff">工程技术部</text>
+    <rect x="454" y="279" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="630" y="320" fill="#f3f7ff">公司统筹规划部</text>
+    <rect x="34" y="367" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="408" fill="#f3f7ff">决策部</text>
+    <rect x="454" y="367" width="352" height="62" rx="13" fill="#103b32" stroke="#55dbab" stroke-width="2"/>
+    <text x="630" y="408" fill="#a5ffdc">独立审核部</text>
+    <text x="420" y="473" font-size="23" font-weight="400" fill="#bed0e7">任务分配  ·  权限约束  ·  独立审核  ·  证据追溯</text>
+  </g>
+</svg>

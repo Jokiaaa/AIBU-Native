@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img" aria-labelledby="title">
+  <title id="title">The human CEO authorizes the AI Management Center to coordinate six teams: Data Management, Research, Engineering, Coordination, Decision Making, Independent Audit</title>
+  <rect width="840" height="498" rx="24" fill="#0d1626"/>
+  <path d="M420 82V398 M386 222H454 M386 310H454 M386 398H454" fill="none" stroke="#7391b8" stroke-width="3"/>
+  <g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" font-weight="600" font-size="29">
+    <rect x="290" y="23" width="260" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="420" y="64" fill="#f3f7ff">Human CEO</text>
+    <rect x="210" y="109" width="420" height="62" rx="13" fill="#183462" stroke="#75acff" stroke-width="2"/>
+    <text x="420" y="150" fill="#e0edff">AI Management Center</text>
+    <rect x="34" y="191" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="232" fill="#f3f7ff">Data Management</text>
+    <rect x="454" y="191" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="630" y="232" fill="#f3f7ff">Research</text>
+    <rect x="34" y="279" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="320" fill="#f3f7ff">Engineering</text>
+    <rect x="454" y="279" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="630" y="320" fill="#f3f7ff">Coordination</text>
+    <rect x="34" y="367" width="352" height="62" rx="13" fill="#1a263a" stroke="#627995" stroke-width="2"/>
+    <text x="210" y="408" fill="#f3f7ff">Decision Making</text>
+    <rect x="454" y="367" width="352" height="62" rx="13" fill="#103b32" stroke="#55dbab" stroke-width="2"/>
+    <text x="630" y="408" fill="#a5ffdc">Independent Audit</text>
+    <text x="420" y="473" font-size="23" font-weight="400" fill="#bed0e7">Delegation  ·  Permissions  ·  Independent review  ·  Evidence trail</text>
+  </g>
+</svg>

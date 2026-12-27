@@ -4,9 +4,15 @@
 
 **AI Business Operating System**
 
-> Build your AI company. Govern its intelligence.
+**I built an AI company in Codex with its own management, departments, and independent auditors.**
 
-AIBU OS is an independent framework for managing multiple AI agents in the Codex desktop app. From one main chat, you can assign research tasks, check progress, and review results. The Management Center can delegate work across chats when the client supports it and you explicitly authorize it. Otherwise, you can relay messages manually.
+AIBU OS uses **organizational rules to set limits on AI autonomy**. You set the goals and permissions. The AI Management Center assigns tasks, and each team chooses how to work within those limits. Independent reviewers check key calculations and look for counterexamples before you accept the results.
+
+![The human CEO authorizes the AI Management Center to coordinate six teams: Data Management, Research, Engineering, Coordination, Decision Making, Independent Audit](docs/organization.svg)
+
+**For example**, when Research submits a backtest, you can ask in the main chat, “Was the annual report public on the trade date?” The data team checks the publication date. Independent reviewers verify it against the original filing. You can trace the result back to the source, see who checked it, and follow up on open questions.
+
+AIBU OS is an independent framework for the Codex desktop app. The Management Center can delegate work across chats when the client supports it and you explicitly authorize it. Otherwise, you can relay messages manually.
 
 **Independent project.** AIBU OS is not affiliated with, sponsored by, or endorsed by OpenAI. You need your own authorized access to Codex and must follow the applicable terms. The project license includes no OpenAI services or subscriptions. See [platform and licensing boundaries](PLATFORM.md).
 
@@ -31,6 +37,8 @@ The Management Center defines the research question and scope of work. The data 
 Agents can choose tools, explore methods, and question assumptions within their authority. They must flag gaps, stay within their permissions, and keep unverified conclusions out of decisions.
 
 ## How it works
+
+> Build your AI company. Govern its intelligence.
 
 Each Codex project maps to a local folder. The Management Center keeps work tied to its original case and chooses whether to reuse a chat or open a new one. Python handles setup, project registration checks, and local utilities. AIBU OS requires no separate scheduling service, model API key configuration, or third-party Python packages.
 
